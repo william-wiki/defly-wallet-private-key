@@ -1,0 +1,17 @@
+{
+  "name": "deflywallet",
+  "version": "1.0.0",
+  "description": "Offline recovery toolkit for Defly wallet private key, recovery phrase and seed phrase backups.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "defly-wallet-private": "./bin/defly-wallet-private.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "check": "node --experimental-strip-types --check bin/defly-wallet-private.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
