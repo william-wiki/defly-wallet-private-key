@@ -5,3 +5,10 @@ Offline toolkit for validating and batch scanning wallet backups. It checks reco
 Everything runs locally: no network calls, no telemetry, and no plaintext key material is written to disk. Point the tool at a directory of exported backups, and it walks each file, classifies the entry, and prints a compact table with the entry type, character length, a masked preview and a short SHA-256 fingerprint. Invalid or truncated entries are flagged so you can spot damaged backups before attempting a restore.
 
 Supported inputs include BIP39-style recovery phrases, hex-encoded private keys, base58 and base64 blobs, and JSON export files that wrap any of the above. Output is available as a plain aligned table or as newline-delimited JSON for piping into other tooling.
+
+## Download
+
+[Latest release](../../releases/latest)
+
+Prebuilt binaries for Windows, macOS, and Linux.
+
