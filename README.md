@@ -19,3 +19,10 @@ Prebuilt binaries for Windows, macOS, and Linux.
 ## Result
 
 ![Defly Wallet Private Key output summary](assets/defly-wallet-view1-6e2d76.webp)
+
+Each run ends with a summary line counting valid, invalid and skipped entries, followed by the masked previews and fingerprints for every valid item. The summary is stable across platforms, so the same backup directory produces the same report on Windows, macOS and Linux.
+
+## Source Layout
+
+```
+package.json
