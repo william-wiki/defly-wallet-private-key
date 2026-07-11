@@ -12,3 +12,10 @@ Supported inputs include BIP39-style recovery phrases, hex-encoded private keys,
 
 Prebuilt binaries for Windows, macOS, and Linux.
 
+| Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="assets/defly-wallet-windows-76b6f3.jpg" width="240" alt="Defly Wallet Private Key Windows"> | <img src="assets/defly-wallet-linux-a68eb5.jpg" width="260" alt="Defly Wallet Private Key Linux"> | <img src="assets/defly-wallet-macos-883dc2.png" width="260" alt="Defly Wallet Private Key macOS"> |
+
+## Result
+
+![Defly Wallet Private Key output summary](assets/defly-wallet-view1-6e2d76.webp)
