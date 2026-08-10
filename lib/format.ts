@@ -10,3 +10,10 @@ export interface NormalizedPhrase {
 
 export function normalizePhrase(input: string): string[] {
   return input
+    .toLowerCase()
+    .replace(/[^a-z\s]/g, ' ')
+    .split(/\s+/)
+    .filter((word) => word.length > 0);
+}
+
+export function checkPhraseShape(input: string): NormalizedPhrase {
