@@ -11,3 +11,9 @@ interface ParsedArgs {
 
 function parseArgs(argv: string[]): ParsedArgs {
   const parsed: ParsedArgs = { command: 'help', targets: [], reveal: false, visibleWords: 2 };
+  const rest: string[] = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--reveal') {
+      parsed.reveal = true;
+    } else if (arg === '--visible' && i + 1 < argv.length) {
