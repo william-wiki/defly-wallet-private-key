@@ -17,3 +17,10 @@ function parseArgs(argv: string[]): ParsedArgs {
     if (arg === '--reveal') {
       parsed.reveal = true;
     } else if (arg === '--visible' && i + 1 < argv.length) {
+      const value = Number.parseInt(argv[i + 1], 10);
+      parsed.visibleWords = Number.isFinite(value) && value >= 0 ? value : 2;
+      i += 1;
+    } else {
+      rest.push(arg);
+    }
+  }
