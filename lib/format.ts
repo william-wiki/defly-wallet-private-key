@@ -17,3 +17,9 @@ export function normalizePhrase(input: string): string[] {
 }
 
 export function checkPhraseShape(input: string): NormalizedPhrase {
+  const words = normalizePhrase(input);
+  const count = words.length;
+  if (count === 0) {
+    return { words, count, valid: false, reason: 'empty phrase' };
+  }
+  if (count < MIN_WORDS || count > MAX_WORDS) {
