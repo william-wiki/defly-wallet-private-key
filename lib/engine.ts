@@ -4,3 +4,9 @@ import { checkPhraseShape, isHexKey, maskKey, maskPhrase } from './format.ts';
 
 export type FindingKind = 'phrase' | 'key' | 'unknown';
 
+export interface Finding {
+  line: number;
+  kind: FindingKind;
+  valid: boolean;
+  detail: string;
+  preview: string;
