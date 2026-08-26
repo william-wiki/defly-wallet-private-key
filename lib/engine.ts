@@ -10,3 +10,10 @@ export interface Finding {
   valid: boolean;
   detail: string;
   preview: string;
+  fingerprint: string;
+}
+
+export interface ScanSummary {
+  source: string;
+  total: number;
+  valid: number;
