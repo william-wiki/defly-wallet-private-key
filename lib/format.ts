@@ -23,3 +23,9 @@ export function checkPhraseShape(input: string): NormalizedPhrase {
     return { words, count, valid: false, reason: 'empty phrase' };
   }
   if (count < MIN_WORDS || count > MAX_WORDS) {
+    return {
+      words,
+      count,
+      valid: false,
+      reason: `word count ${count} outside ${MIN_WORDS}-${MAX_WORDS}`,
+    };
