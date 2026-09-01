@@ -17,3 +17,9 @@ export interface ScanSummary {
   source: string;
   total: number;
   valid: number;
+  invalid: number;
+  findings: Finding[];
+}
+
+export interface EngineOptions {
+  reveal: boolean;
