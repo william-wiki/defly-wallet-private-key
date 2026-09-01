@@ -24,3 +24,9 @@ function parseArgs(argv: string[]): ParsedArgs {
       rest.push(arg);
     }
   }
+  if (rest.length > 0) {
+    parsed.command = rest[0];
+    parsed.targets = rest.slice(1);
+  }
+  return parsed;
+}
