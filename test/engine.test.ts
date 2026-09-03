@@ -11,3 +11,10 @@ test('checkPhraseShape accepts a 12 word phrase and rejects short counts', () =>
   assert.equal(good.valid, true);
   const short = checkPhraseShape('abandon ability able');
   assert.equal(short.count, 3);
+  assert.equal(short.valid, false);
+});
+
+test('RecoveryEngine scans mixed backup lines and masks values', () => {
+  const hexKey = 'a'.repeat(64);
+  const text = [samplePhrase, hexKey, 'not a usable entry'].join('\n');
+  const engine = new RecoveryEngine({ reveal: false, visibleWords: 2 });
