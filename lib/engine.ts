@@ -23,3 +23,9 @@ export interface ScanSummary {
 
 export interface EngineOptions {
   reveal: boolean;
+  visibleWords: number;
+}
+
+export class RecoveryEngine {
+  private readonly options: EngineOptions;
+
