@@ -18,3 +18,9 @@ test('RecoveryEngine scans mixed backup lines and masks values', () => {
   const hexKey = 'a'.repeat(64);
   const text = [samplePhrase, hexKey, 'not a usable entry'].join('\n');
   const engine = new RecoveryEngine({ reveal: false, visibleWords: 2 });
+  const summary = engine.scanText(text, 'backup.txt');
+  assert.equal(summary.total, 3);
+  assert.equal(summary.valid, 2);
+  assert.equal(summary.invalid, 1);
+  assert.equal(summary.findings[0].kind, 'phrase');
+  assert.equal(summary.findings[1].kind, 'key');
