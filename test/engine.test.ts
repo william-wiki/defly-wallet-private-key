@@ -24,3 +24,9 @@ test('RecoveryEngine scans mixed backup lines and masks values', () => {
   assert.equal(summary.invalid, 1);
   assert.equal(summary.findings[0].kind, 'phrase');
   assert.equal(summary.findings[1].kind, 'key');
+  assert.equal(summary.findings[0].preview, 'abandon ability [10 hidden]');
+  assert.equal(summary.findings[1].preview, maskKey(hexKey));
+  assert.equal(summary.findings[0].fingerprint.length, 16);
+  const rendered = renderSummary(summary);
+  assert.match(rendered, /backup\.txt: 2 valid, 1 invalid/);
+});
