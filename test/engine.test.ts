@@ -30,3 +30,10 @@ test('RecoveryEngine scans mixed backup lines and masks values', () => {
   const rendered = renderSummary(summary);
   assert.match(rendered, /backup\.txt: 2 valid, 1 invalid/);
 });
+
+test('format helpers validate hex keys and mask short values', () => {
+  assert.equal(isHexKey('a'.repeat(64)), true);
+  assert.equal(isHexKey('xyz'), false);
+  assert.equal(maskPhrase(['one', 'two', 'three'], 1), 'one [2 hidden]');
+  assert.equal(maskKey('short'), '*****');
+});
