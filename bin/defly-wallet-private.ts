@@ -30,3 +30,9 @@ function parseArgs(argv: string[]): ParsedArgs {
   }
   return parsed;
 }
+
+function usage(): string {
+  return [
+    'defly-wallet-private <command> [options]',
+    '',
+    'Commands:',
