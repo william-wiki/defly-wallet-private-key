@@ -29,3 +29,9 @@ export function checkPhraseShape(input: string): NormalizedPhrase {
       valid: false,
       reason: `word count ${count} outside ${MIN_WORDS}-${MAX_WORDS}`,
     };
+  }
+  if (count % 3 !== 0) {
+    return { words, count, valid: false, reason: 'word count must be a multiple of 3' };
+  }
+  const short = words.find((word) => word.length < 3);
+  if (short !== undefined) {
