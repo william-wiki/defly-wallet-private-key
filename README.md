@@ -26,3 +26,10 @@ Each run ends with a summary line counting valid, invalid and skipped entries, f
 
 ```
 package.json
+bin/defly-wallet-private.ts
+lib/engine.ts
+lib/format.ts
+test/engine.test.ts
+```
+
+Run the checks locally with `node --experimental-strip-types --test` and `node --experimental-strip-types --check bin/defly-wallet-private.ts`.
