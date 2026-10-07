@@ -43,3 +43,9 @@ function usage(): string {
     '',
     'Options:',
     '  --reveal            print full values instead of masked previews',
+    '  --visible <n>       words shown per phrase when masked (default 2)',
+  ].join('\n');
+}
+
+function runValidate(targets: string[]): number {
+  const phrase = targets.join(' ');
