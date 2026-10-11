@@ -49,3 +49,10 @@ function usage(): string {
 
 function runValidate(targets: string[]): number {
   const phrase = targets.join(' ');
+  const shape = checkPhraseShape(phrase);
+  console.log(formatReportLine('words', String(shape.count)));
+  console.log(formatReportLine('valid', shape.valid ? 'yes' : 'no'));
+  console.log(formatReportLine('detail', shape.reason));
+  return shape.valid ? 0 : 1;
+}
+
