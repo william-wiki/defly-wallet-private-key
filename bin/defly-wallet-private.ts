@@ -56,3 +56,9 @@ function runValidate(targets: string[]): number {
   return shape.valid ? 0 : 1;
 }
 
+function runKey(targets: string[]): number {
+  const value = targets[0] ?? '';
+  const ok = isHexKey(value);
+  console.log(formatReportLine('key', ok ? 'valid shape' : 'invalid shape'));
+  return ok ? 0 : 1;
+}
