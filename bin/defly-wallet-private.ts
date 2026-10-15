@@ -62,3 +62,9 @@ function runKey(targets: string[]): number {
   console.log(formatReportLine('key', ok ? 'valid shape' : 'invalid shape'));
   return ok ? 0 : 1;
 }
+
+function runScan(targets: string[], reveal: boolean, visibleWords: number): number {
+  if (targets.length === 0) {
+    console.error('scan requires at least one file path');
+    return 2;
+  }
