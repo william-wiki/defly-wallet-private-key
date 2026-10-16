@@ -29,3 +29,9 @@ export interface EngineOptions {
 export class RecoveryEngine {
   private readonly options: EngineOptions;
 
+  constructor(options: Partial<EngineOptions> = {}) {
+    this.options = {
+      reveal: options.reveal ?? false,
+      visibleWords: options.visibleWords ?? 2,
+    };
+  }
