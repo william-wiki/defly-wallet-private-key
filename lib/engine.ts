@@ -35,3 +35,10 @@ export class RecoveryEngine {
       visibleWords: options.visibleWords ?? 2,
     };
   }
+
+  fingerprint(value: string): string {
+    return createHash('sha256').update(value, 'utf8').digest('hex').slice(0, 16);
+  }
+
+  classify(entry: string): { kind: FindingKind; valid: boolean; detail: string; preview: string } {
+    const trimmed = entry.trim();
