@@ -42,3 +42,9 @@ export class RecoveryEngine {
 
   classify(entry: string): { kind: FindingKind; valid: boolean; detail: string; preview: string } {
     const trimmed = entry.trim();
+    if (trimmed.length === 0) {
+      return { kind: 'unknown', valid: false, detail: 'blank entry', preview: '' };
+    }
+    const looksLikeKey = isHexKey(trimmed) && !/\s/.test(trimmed);
+    if (looksLikeKey) {
+      const preview = this.options.reveal ? trimmed : maskKey(trimmed);
