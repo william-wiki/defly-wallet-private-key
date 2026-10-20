@@ -35,3 +35,9 @@ export function checkPhraseShape(input: string): NormalizedPhrase {
   }
   const short = words.find((word) => word.length < 3);
   if (short !== undefined) {
+    return { words, count, valid: false, reason: `word too short: ${short}` };
+  }
+  return { words, count, valid: true, reason: 'ok' };
+}
+
+export function maskPhrase(words: string[], visible: number): string {
