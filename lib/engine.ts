@@ -48,3 +48,9 @@ export class RecoveryEngine {
     const looksLikeKey = isHexKey(trimmed) && !/\s/.test(trimmed);
     if (looksLikeKey) {
       const preview = this.options.reveal ? trimmed : maskKey(trimmed);
+      return { kind: 'key', valid: true, detail: 'hex key material', preview };
+    }
+    const shape = checkPhraseShape(trimmed);
+    if (shape.count >= 3) {
+      const preview = this.options.reveal
+        ? shape.words.join(' ')
