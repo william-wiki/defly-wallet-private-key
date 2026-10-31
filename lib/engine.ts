@@ -54,3 +54,9 @@ export class RecoveryEngine {
     if (shape.count >= 3) {
       const preview = this.options.reveal
         ? shape.words.join(' ')
+        : maskPhrase(shape.words, this.options.visibleWords);
+      return {
+        kind: 'phrase',
+        valid: shape.valid,
+        detail: `${shape.count} words, ${shape.reason}`,
+        preview,
