@@ -68,3 +68,10 @@ function runScan(targets: string[], reveal: boolean, visibleWords: number): numb
     console.error('scan requires at least one file path');
     return 2;
   }
+  const engine = new RecoveryEngine({ reveal, visibleWords });
+  const summaries = engine.scanFiles(targets);
+  for (const summary of summaries) {
+    console.log(renderSummary(summary));
+  }
+  const invalid = summaries.reduce((acc, item) => acc + item.invalid, 0);
+  return invalid === 0 ? 0 : 1;
