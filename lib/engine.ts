@@ -60,3 +60,9 @@ export class RecoveryEngine {
         valid: shape.valid,
         detail: `${shape.count} words, ${shape.reason}`,
         preview,
+      };
+    }
+    return { kind: 'unknown', valid: false, detail: 'unrecognized entry', preview: trimmed.slice(0, 12) };
+  }
+
+  scanText(text: string, source: string): ScanSummary {
