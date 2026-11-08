@@ -66,3 +66,10 @@ export class RecoveryEngine {
   }
 
   scanText(text: string, source: string): ScanSummary {
+    const lines = text.split(/\r?\n/);
+    const findings: Finding[] = [];
+    lines.forEach((raw, index) => {
+      if (raw.trim().length === 0) {
+        return;
+      }
+      const result = this.classify(raw);
