@@ -73,3 +73,9 @@ export class RecoveryEngine {
         return;
       }
       const result = this.classify(raw);
+      findings.push({
+        line: index + 1,
+        kind: result.kind,
+        valid: result.valid,
+        detail: result.detail,
+        preview: result.preview,
