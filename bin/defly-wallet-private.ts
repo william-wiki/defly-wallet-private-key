@@ -75,3 +75,9 @@ function runScan(targets: string[], reveal: boolean, visibleWords: number): numb
   }
   const invalid = summaries.reduce((acc, item) => acc + item.invalid, 0);
   return invalid === 0 ? 0 : 1;
+}
+
+function main(argv: string[]): number {
+  const args = parseArgs(argv);
+  switch (args.command) {
+    case 'validate':
