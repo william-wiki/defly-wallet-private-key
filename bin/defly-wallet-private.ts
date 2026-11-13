@@ -81,3 +81,10 @@ function main(argv: string[]): number {
   const args = parseArgs(argv);
   switch (args.command) {
     case 'validate':
+      return runValidate(args.targets);
+    case 'key':
+      return runKey(args.targets);
+    case 'scan':
+      return runScan(args.targets, args.reveal, args.visibleWords);
+    case 'help':
+    default:
