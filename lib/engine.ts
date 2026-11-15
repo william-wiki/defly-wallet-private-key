@@ -79,3 +79,9 @@ export class RecoveryEngine {
         valid: result.valid,
         detail: result.detail,
         preview: result.preview,
+        fingerprint: this.fingerprint(raw.trim()),
+      });
+    });
+    const valid = findings.filter((item) => item.valid).length;
+    return {
+      source,
