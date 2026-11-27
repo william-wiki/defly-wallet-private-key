@@ -41,3 +41,9 @@ export function checkPhraseShape(input: string): NormalizedPhrase {
 }
 
 export function maskPhrase(words: string[], visible: number): string {
+  const keep = Math.max(0, Math.min(visible, words.length));
+  const head = words.slice(0, keep);
+  const rest = words.length - keep;
+  const tail = rest > 0 ? ` [${rest} hidden]` : '';
+  return `${head.join(' ')}${tail}`.trim();
+}
