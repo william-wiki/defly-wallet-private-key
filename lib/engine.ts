@@ -85,3 +85,9 @@ export class RecoveryEngine {
     const valid = findings.filter((item) => item.valid).length;
     return {
       source,
+      total: findings.length,
+      valid,
+      invalid: findings.length - valid,
+      findings,
+    };
+  }
