@@ -47,3 +47,10 @@ export function maskPhrase(words: string[], visible: number): string {
   const tail = rest > 0 ? ` [${rest} hidden]` : '';
   return `${head.join(' ')}${tail}`.trim();
 }
+
+export function isHexKey(input: string): boolean {
+  const trimmed = input.trim().replace(/^0x/i, '');
+  return /^[0-9a-fA-F]+$/.test(trimmed) && trimmed.length >= 32 && trimmed.length <= 128;
+}
+
+export function maskKey(input: string): string {
