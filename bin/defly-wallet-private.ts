@@ -88,3 +88,9 @@ function main(argv: string[]): number {
       return runScan(args.targets, args.reveal, args.visibleWords);
     case 'help':
     default:
+      console.log(usage());
+      return 0;
+  }
+}
+
+process.exitCode = main(process.argv.slice(2));
