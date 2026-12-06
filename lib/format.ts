@@ -54,3 +54,9 @@ export function isHexKey(input: string): boolean {
 }
 
 export function maskKey(input: string): string {
+  const trimmed = input.trim();
+  if (trimmed.length <= 10) {
+    return '*'.repeat(trimmed.length);
+  }
+  const head = trimmed.slice(0, 6);
+  const tail = trimmed.slice(-4);
