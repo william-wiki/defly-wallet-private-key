@@ -91,3 +91,10 @@ export class RecoveryEngine {
       findings,
     };
   }
+
+  scanFile(path: string): ScanSummary {
+    const text = readFileSync(path, 'utf8');
+    return this.scanText(text, path);
+  }
+
+  scanFiles(paths: string[]): ScanSummary[] {
