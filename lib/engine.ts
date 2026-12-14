@@ -98,3 +98,9 @@ export class RecoveryEngine {
   }
 
   scanFiles(paths: string[]): ScanSummary[] {
+    return paths.map((path) => this.scanFile(path));
+  }
+}
+
+export function renderSummary(summary: ScanSummary): string {
+  const rows = summary.findings.map((item) => {
