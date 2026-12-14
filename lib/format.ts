@@ -60,3 +60,9 @@ export function maskKey(input: string): string {
   }
   const head = trimmed.slice(0, 6);
   const tail = trimmed.slice(-4);
+  return `${head}${'*'.repeat(6)}${tail}`;
+}
+
+export function formatReportLine(label: string, value: string): string {
+  return `${label.padEnd(14)} ${value}`;
+}
