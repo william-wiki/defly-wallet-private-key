@@ -104,3 +104,9 @@ export class RecoveryEngine {
 
 export function renderSummary(summary: ScanSummary): string {
   const rows = summary.findings.map((item) => {
+    const status = item.valid ? 'ok' : 'bad';
+    return `line ${item.line} ${item.kind} ${status} ${item.fingerprint} ${item.preview}`;
+  });
+  const header = `${summary.source}: ${summary.valid} valid, ${summary.invalid} invalid`;
+  return [header, ...rows].join('\n');
+}
